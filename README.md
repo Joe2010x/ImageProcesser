@@ -1,41 +1,41 @@
-# 建筑分析器 (Building Analyzer)
+# Building Analyzer
 
-一个基于Next.js的全栈Web应用，使用AI视觉模型分析建筑图片并提取结构化信息。
+A full-stack Next.js web application that uses AI vision models to analyze building images and extract structured information.
 
-## 功能特性
+## Features
 
-- 🖼️ **图片上传**: 支持拖拽或点击上传建筑图片（JPG、PNG、WebP格式）
-- 🤖 **AI分析**: 使用OpenRouter API的视觉模型自动识别建筑特征
-- 📝 **指令处理**: 根据用户指令提取特定信息
-- 📊 **结构化输出**: 结果以JSON格式呈现，支持复制和下载
-- 🎨 **现代UI**: 使用Tailwind CSS构建的响应式界面
+- 🖼️ **Image Upload**: Drag-and-drop or click to upload building images (JPG, PNG, WebP)
+- 🤖 **AI Analysis**: Automatically identifies building features using OpenRouter API vision models
+- 📝 **Instruction Processing**: Extract specific information based on user-defined instructions
+- 📊 **Structured Output**: Results presented in JSON format with copy and download support
+- 🎨 **Modern UI**: Responsive interface built with Tailwind CSS
 
-## 技术栈
+## Tech Stack
 
-- **前端**: Next.js 14 (App Router), React, TypeScript
+- **Frontend**: Next.js 14 (App Router), React, TypeScript
 - **UI**: Tailwind CSS
-- **AI服务**: OpenRouter API
-- **模型**: 
-  - 视觉模型: GPT-4 Vision (默认)
-  - 语言模型: GPT-4 Turbo (默认)
+- **AI Service**: OpenRouter API
+- **Models**:
+  - Vision model: GPT-4 Vision (default)
+  - Language model: GPT-4 Turbo (default)
 
-## 快速开始
+## Getting Started
 
-### 1. 安装依赖
+### 1. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. 配置环境变量
+### 2. Configure Environment Variables
 
-复制 `.env.local.example` 文件并填写您的OpenRouter API密钥：
+Copy `.env.local.example` and fill in your OpenRouter API key:
 
 ```bash
 cp .env.local.example .env.local
 ```
 
-编辑 `.env.local` 文件：
+Edit `.env.local`:
 
 ```env
 OPENROUTER_API_KEY=your_api_key_here
@@ -43,64 +43,64 @@ OPENROUTER_SITE_URL=http://localhost:3000
 OPENROUTER_SITE_NAME=Building Analyzer
 ```
 
-> **获取API密钥**: 访问 [OpenRouter](https://openrouter.ai) 注册并获取API密钥
+> **Get an API key**: Sign up at [OpenRouter](https://openrouter.ai) to obtain your API key.
 
-### 3. 启动开发服务器
+### 3. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-访问 [http://localhost:3000](http://localhost:3000) 查看应用
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-## 使用方法
+## Usage
 
-### 1. 上传图片
-- 点击上传区域或拖拽图片到指定区域
-- 系统会自动开始分析图片
+### 1. Upload an Image
+- Click the upload area or drag an image into it
+- Analysis will start automatically
 
-### 2. 查看分析结果
-- 分析完成后，右侧会显示识别到的建筑特征
-- 包括：位置、建筑类型、屋顶、地下室、烟囱、地板、瓷砖、管道、保温层等
+### 2. View Analysis Results
+- Once complete, detected building features appear on the right
+- Includes: location, building type, roof, basement, chimney, floors, tiles, plumbing, insulation, and more
 
-### 3. 输入指令提取信息
-- 使用预设指令快速提取特定信息
-- 或输入自定义指令
-- 结果以JSON格式显示
+### 3. Enter Instructions to Extract Information
+- Use preset instructions to quickly pull specific data
+- Or enter a custom instruction
+- Results are displayed in JSON format
 
-### 4. 导出结果
-- 点击"复制JSON"按钮复制到剪贴板
-- 点击"下载JSON"按钮保存为文件
+### 4. Export Results
+- Click **Copy JSON** to copy to clipboard
+- Click **Download JSON** to save as a file
 
-## 项目结构
+## Project Structure
 
 ```
 building-analyzer/
 ├── app/
 │   ├── api/
-│   │   ├── analyze-image/          # 图片分析API
-│   │   └── process-instruction/    # 指令处理API
+│   │   ├── analyze-image/          # Image analysis API
+│   │   └── process-instruction/    # Instruction processing API
 │   ├── layout.tsx
-│   └── page.tsx                    # 主页面
+│   └── page.tsx                    # Main page
 ├── components/
-│   ├── ImageUploader.tsx           # 图片上传组件
-│   ├── InstructionInput.tsx        # 指令输入组件
-│   └── ResultDisplay.tsx           # 结果显示组件
+│   ├── ImageUploader.tsx           # Image upload component
+│   ├── InstructionInput.tsx        # Instruction input component
+│   └── ResultDisplay.tsx           # Result display component
 ├── lib/
-│   ├── openrouter.ts               # OpenRouter API封装
-│   └── utils.ts                    # 工具函数
+│   ├── openrouter.ts               # OpenRouter API wrapper
+│   └── utils.ts                    # Utility functions
 ├── types/
-│   └── index.ts                    # TypeScript类型定义
-├── .env.local                      # 环境变量
+│   └── index.ts                    # TypeScript type definitions
+├── .env.local                      # Environment variables
 └── README.md
 ```
 
-## API端点
+## API Endpoints
 
 ### POST /api/analyze-image
-分析建筑图片
+Analyzes a building image.
 
-**请求体:**
+**Request body:**
 ```json
 {
   "image": "base64_encoded_image",
@@ -108,13 +108,13 @@ building-analyzer/
 }
 ```
 
-**响应:**
+**Response:**
 ```json
 {
   "success": true,
   "analysis": {
-    "location": "识别的地点",
-    "buildingType": "建筑类型",
+    "location": "detected location",
+    "buildingType": "building type",
     "features": {
       "roof": { "present": true, "type": "...", "material": "..." },
       ...
@@ -124,17 +124,17 @@ building-analyzer/
 ```
 
 ### POST /api/process-instruction
-根据指令提取信息
+Extracts information based on an instruction.
 
-**请求体:**
+**Request body:**
 ```json
 {
-  "instruction": "提取所有屋顶信息",
+  "instruction": "Extract all roof information",
   "imageAnalysis": { ... }
 }
 ```
 
-**响应:**
+**Response:**
 ```json
 {
   "success": true,
@@ -142,61 +142,61 @@ building-analyzer/
 }
 ```
 
-## 自定义配置
+## Custom Configuration
 
-### 更改AI模型
+### Change AI Models
 
-在 `.env.local` 中指定模型：
+Specify models in `.env.local`:
 
 ```env
-# 视觉模型 (用于图片分析)
+# Vision model (used for image analysis)
 OPENROUTER_VISION_MODEL=anthropic/claude-3-opus
 
-# 语言模型 (用于指令处理)
+# Language model (used for instruction processing)
 OPENROUTER_LANGUAGE_MODEL=anthropic/claude-3-sonnet
 ```
 
-可用的模型列表请访问 [OpenRouter Models](https://openrouter.ai/models)
+See the full list of available models at [OpenRouter Models](https://openrouter.ai/models).
 
-## 生产环境部署
+## Deployment
 
-### 构建应用
+### Build the Application
 
 ```bash
 npm run build
 ```
 
-### 启动生产服务器
+### Start the Production Server
 
 ```bash
 npm start
 ```
 
-### 部署到Vercel
+### Deploy to Vercel
 
-1. 安装Vercel CLI:
+1. Install the Vercel CLI:
 ```bash
 npm i -g vercel
 ```
 
-2. 部署:
+2. Deploy:
 ```bash
 vercel
 ```
 
-3. 在Vercel控制面板中设置环境变量
+3. Set environment variables in the Vercel dashboard.
 
-## 注意事项
+## Notes
 
-1. **图片大小限制**: 最大10MB
-2. **API调用费用**: OpenRouter API调用会产生费用，请注意控制使用量
-3. **分析时间**: 图片分析可能需要10-30秒，请耐心等待
-4. **准确性**: AI分析结果可能存在误差，建议人工复核重要信息
+1. **Image size limit**: Maximum 10 MB
+2. **API costs**: OpenRouter API calls incur charges — monitor your usage
+3. **Analysis time**: Image analysis may take 10–30 seconds
+4. **Accuracy**: AI results may contain errors; manually verify critical information
 
-## 许可证
+## License
 
 MIT License
 
-## 支持
+## Support
 
-如有问题或建议，请提交Issue。
+For questions or suggestions, please open an issue.
