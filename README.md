@@ -53,6 +53,26 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the app.
 
+## Docker
+
+This API is configured to be fully Docker-ready out-of-the-box using Next.js standalone output.
+
+### Build the Docker Image
+
+```bash
+docker build -t building-analyzer-api .
+```
+
+### Run the Docker Container
+
+Make sure you pass in the required OpenRouter API key. Replace `your_api_key_here` with your actual key.
+
+```bash
+docker run -p 3000:3000 -e NEXT_PUBLIC_OPENROUTER_API_KEY="your_api_key_here" building-analyzer-api
+```
+
+The AI image processing API will then be available on `http://localhost:3000`.
+
 ## Usage
 
 ### 1. Upload an Image
@@ -104,9 +124,16 @@ Analyzes a building image.
 ```json
 {
   "image": "base64_encoded_image",
-  "format": "jpeg"
+  "format": "jpeg",
+  "customInstructions": "Optional: Identify whether the building is suitable for solar panels based on the roof structure.",
+  "jsonSchema": { 
+     "canInstallSolar": true,
+     "roofPitch": "..."
+  }
 }
 ```
+
+*Note: `customInstructions` and `jsonSchema` are optional. If provided, they override the default inspection parameters and coerce the AI model output into the specified JSON structure.*
 
 **Response:**
 ```json

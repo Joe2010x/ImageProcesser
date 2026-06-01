@@ -31,11 +31,13 @@ export interface ImageAnalysisResult {
 export interface AnalysisRequest {
   image: string; // base64 encoded
   format: string;
+  customInstructions?: string;
+  jsonSchema?: Record<string, unknown> | string;
 }
 
 export interface AnalysisResponse {
   success: boolean;
-  analysis?: ImageAnalysisResult;
+  analysis?: ImageAnalysisResult | Record<string, unknown>;
   error?: string;
 }
 

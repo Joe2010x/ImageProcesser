@@ -41,13 +41,13 @@ class OpenRouterClient {
    * Analyze building image
    * Uses vision model to identify building features in the image
    */
-  async analyzeBuildingImage(request: AnalysisRequest): Promise<ImageAnalysisResult> {
-    const { image, format } = request;
+  async analyzeBuildingImage(request: AnalysisRequest): Promise<ImageAnalysisResult | Record<string, unknown>> {
+    const { image, format, customInstructions, jsonSchema } = request;
     
     // Build image data URL
     const imageUrl = `data:image/${format};base64,${image}`;
 
-    const systemPrompt = `You are an expert building inspector and architect. Analyze the uploaded image and identify building features including:
+    let systemPrompt = `You are an expert building inspector and architect. Analyze the uploaded image and identify building features including:
 - Location/context (what type of area, urban/rural, etc.)
 - Building type (residential, commercial, industrial, etc.)
 - Roof type, material, and condition
@@ -59,6 +59,10 @@ class OpenRouterClient {
 - Insulation (if visible)
 
 Provide detailed observations for each feature that is present in the image. If a feature is not visible or cannot be determined, indicate that clearly.`;
+
+    if (customInstructions) {
+      systemPrompt = `You are an expert building inspector and architect. Analyze the uploaded image according to the following instructions:\n\n${customInstructions}`;
+    }
 
     const response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {
       method: 'POST',
@@ -100,7 +104,7 @@ Provide detailed observations for each feature that is present in the image. If 
     const content = data.choices?.[0]?.message?.content || '';
 
     // Parse AI response into structured data
-    return this.parseAnalysisResponse(content);
+    return this.parseAnalysisResponse(content, jsonSchema);
   }
 
   /**
@@ -168,12 +172,12 @@ Return the extracted information as JSON.`;
    * Parse AI image analysis response
    * Convert natural language description to structured data
    */
-  private async parseAnalysisResponse(content: string): Promise<ImageAnalysisResult> {
+  private async parseAnalysisResponse(content: string, jsonSchema?: Record<string, unknown> | string): Promise<ImageAnalysisResult | Record<string, unknown>> {
     // Use language model to structure the analysis results
-    const systemPrompt = `Convert the following building analysis into structured JSON format.
     
-    Required structure:
-    {
+    const schemaToUse = jsonSchema 
+      ? (typeof jsonSchema === 'string' ? jsonSchema : JSON.stringify(jsonSchema, null, 2))
+      : `{
       "location": "description of location/context",
       "buildingType": "type of building",
       "features": {
@@ -187,10 +191,18 @@ Return the extracted information as JSON.`;
       },
       "overallDescription": "overall description of the building",
       "confidence": 0.85
-    }
+    }`;
+
+    let extraInstructions = jsonSchema 
+      ? `Ensure the output adheres strictly to the provided JSON structure.` 
+      : `For features not visible or mentioned, set "present": false.\n    Only include information that can be reasonably inferred from the analysis.`;
+
+    const systemPrompt = `Convert the following building analysis into structured JSON format.
     
-    For features not visible or mentioned, set "present": false.
-    Only include information that can be reasonably inferred from the analysis.
+    Required structure:
+    ${schemaToUse}
+    
+    ${extraInstructions}
     Return ONLY raw JSON with no markdown, no code fences, no explanation.`;
 
     const response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {

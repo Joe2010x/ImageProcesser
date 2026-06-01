@@ -1,4 +1,6 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {};
+mmari/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: 'standalone',
+};
 
 export default nextConfig;
